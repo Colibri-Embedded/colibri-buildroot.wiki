@@ -1,1 +1,0 @@
-Colibri Linux package manager.

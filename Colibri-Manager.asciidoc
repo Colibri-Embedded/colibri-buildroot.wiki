@@ -1,0 +1,35 @@
+= Introduction
+Colibrimngr application is part of Colibri Linux and is used to manage bundles.
+
+= Commands
+== Install
+To extend the system functionality you can install additional bundles by executing the `install` command. It accepts one or more parameters which are the bundle filenames. There are two optional parameters `*-force*` and *`-postpone`* which will be described later in the text.
+
+  >> colibrimngr install 999-extra-apps.cb
+
+If a bundle with the same name is already installed it will be removed first. It the bundle is already activated this operation will fail. There are few ways to solve this.
+
+* Safest way to install a bundle when a bundle with the same name is already activate and being used is to postpone the installation to system boot. When `*-postpone*` option is used the bundle will be installed next time the system boots.
+After finishing all the preparations `colibrimngr` will output its `*<reboot required>*` as the last line of output to indicate that a reboot cycle is needed to complete the operation.
+To reboot the system you can do either a full reboot by executing `*reboot*` or a faster soft reboot by executing `*system-update*`.
+
+  >> colibrimngr install -postpone 999-extra-apps.cb
+  >> system-update
+
+* Deactivate the bundle manually before you try to install it. If there are some running processes using bundle files deactivation will be aborted.
+
+  >> colibrimngr deactivate extra-apps
+  >> colibrimngr install 999-extra-apps.cb
+
+
+* Tell colibrimngr to automatically deactivate already installed package by adding `*-force*` parameter. This might seem tempting however any running process that uses the bundles files will be forcefully stopped and might result in data loss. This option should be used with great care.
+
+  colibrimngr install -force 999-extra-apps.cb
+
+== Remove
+
+== Restore
+
+== Deactivate
+
+== Activate
