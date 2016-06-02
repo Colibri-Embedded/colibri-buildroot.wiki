@@ -1,6 +1,13 @@
 == Introduction
 Colibrimngr application is part of Colibri Linux and is used to manage bundles and boot related files.
 
+== List command
+  colibrimngr list
+
+____
+<todo>
+____
+
 == Install command
   colibrimngr install [-force] [-postpone] <bundle_file> ...
 
@@ -11,7 +18,7 @@ To extend the system functionality you can install additional bundles by executi
 If a bundle with the same name is already installed it will be removed first. It the bundle is already activated this operation will fail. There are few ways to solve this.
 
 * Safest way to install a bundle when a bundle with the same name is already activate and being used is to postpone the installation to system boot. When `*-postpone*` option is used the bundle will be installed next time the system boots.
-After finishing all the preparations `colibrimngr` will output its `*<reboot required>*` as the last line of output to indicate that a reboot cycle is needed to complete the operation.
+After finishing all the preparations `colibrimngr` will have `*<reboot required>*` as the last line of its output to indicate that a reboot cycle is needed to complete the operation.
 To reboot the system you can do either a full reboot by executing `*reboot*` or a faster soft reboot by executing `*system-update*`.
 
   >> colibrimngr install -postpone 999-extra-apps.cb
