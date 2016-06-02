@@ -1,8 +1,7 @@
-= Introduction
-Colibrimngr application is part of Colibri Linux and is used to manage bundles.
+== Introduction
+Colibrimngr application is part of Colibri Linux and is used to manage bundles and boot related files.
 
-= Commands
-== Install
+== Install command
 To extend the system functionality you can install additional bundles by executing the `install` command. It accepts one or more parameters which are the bundle filenames. There are two optional parameters `*-force*` and *`-postpone`* which will be described later in the text.
 
   >> colibrimngr install 999-extra-apps.cb
@@ -24,12 +23,12 @@ To reboot the system you can do either a full reboot by executing `*reboot*` or 
 
 * Tell colibrimngr to automatically deactivate already installed package by adding `*-force*` parameter. This might seem tempting however any running process that uses the bundles files will be forcefully stopped and might result in data loss. This option should be used with great care.
 
-  colibrimngr install -force 999-extra-apps.cb
+  >> colibrimngr install -force 999-extra-apps.cb
 
-== Remove
+== Remove command
 
-== Restore
+== Restore command
 
-== Deactivate
+== Deactivate command
 
-== Activate
+== Activate command
