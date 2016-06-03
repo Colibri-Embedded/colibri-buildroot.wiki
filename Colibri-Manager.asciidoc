@@ -51,6 +51,8 @@ If the bundle has not been deactivated first, this command will fail and the bun
 
   >> colibrimngr remove -postpone extra-apps
 
+A soft reboot with `system-update` is enough to execute the postponed operations.
+
 == Restore command
   colibrimngr install [-postpone] <bundle_name> ...
 
@@ -58,6 +60,8 @@ After the first boot Colibri Linux keeps all the initial bundles on the `boot` p
 The same requirements apply to the `restore` command as for `install` and `remove`. Bundle that has to be restored must be inactive first or the operation can be postponed to the next boot.
 
   >> colibrimngr restore -postpone extra-apps
+
+A soft reboot with `system-update` is enough to execute the postponed operations.
 
 == Enable/Disable command
   colibrimngr enable/disable <bundle_name> ...
@@ -78,6 +82,8 @@ The manager will check all the running process and see which ones are using file
 First step is to gracefully close any process. This applies to `init scripts`. If after this there are still running processes that use the bundle's files they will be forcefully stopped with `kill -9` command.
 
   >> colibrimngr deactivate -force extra-apps
+
+A soft reboot with `system-update` is enough to execute the postponed operations.
 
 == Updateboot command
   colibrimngr updateboot <kernel|initramfs|earlyboot-webui|earlyboot-product-sh|earlyboot-conf> <file>
