@@ -4,9 +4,18 @@ Colibrimngr application is part of Colibri Linux and is used to manage bundles a
 == List command
   colibrimngr list
 
+To get a list of all bundles and their states use the `list` command. The output consists of one line per bundle where each line is formatted as shown below.
 ____
-<todo>
+[<state>] <priority> : <name> : <version>
 ____
+
+`<state>` : A - active, D - disabled, ! - invalid name/version
+
+`<priority` : 000 - priority number, lower numbered bundles are loaded first
+
+`<name>` : bundle name
+
+`<version>` : bundle version
 
 == Install command
   colibrimngr install [-force] [-postpone] <bundle_file> ...
@@ -37,14 +46,47 @@ To reboot the system you can do either a full reboot by executing `*reboot*` or 
 == Remove command
   colibrimngr remove [-postpone] <bundle_name> ...
 
+When a bundle is not needed anymore it can be completely removed from the system. For the bundle to be removed it must be inactive first. This can be done manually as described for the `install command` however, the safest way is to use `*-postpone*` parameter to allow the manager to remove the bundle on the next boot.
+If the bundle has not been deactivated first, this command will fail and the bundle will not be removed.
+
+  >> colibrimngr remove -postpone extra-apps
+
 == Restore command
   colibrimngr install [-postpone] <bundle_name> ...
 
-== Activate/Deactivate command
-  colibrimngr activate/deactivate [-force] <bundle_name> ...
+After the first boot Colibri Linux keeps all the initial bundles on the `boot` partition. These bundles are kept as a backup for system recovery. However any installed bundle that has a backup on the `boot` partition can be restored to its initial version individually.
+The same requirements apply to the `restore` command as for `install` and `remove`. Bundle that has to be restored must be inactive first or the operation can be postponed to the next boot.
+
+  >> colibrimngr restore -postpone extra-apps
 
 == Enable/Disable command
   colibrimngr enable/disable <bundle_name> ...
 
+If for some reason a bundle should not be activated on the next boot it can be `disabled`. This will not automatically deactivate it but only set a flag to indicate to the system that it should not be activated on the next boot. Bundle can be `enabled` at any time. Enabling a bundle will not activate it if it was inactive.
+When a bundle is disabled it will have a [D] indication in the `list` command output.
+
+  >> colibrimngr disable extra-apps
+  >> colibrimngr enable extra-apps
+
+== Activate/Deactivate command
+  colibrimngr activate/deactivate [-force] <bundle_name> ...
+
+Every bundle can be in two main states. Active where its content is merged with the content of the root filesystem. When a bundle is inactive its content is not available to the system however the bundle file is still stored on the `bundles` partition. When a bundle is deactivated, it will automatically be reactivated on the next boot as long as it has not been disabled.
+
+Deactivation will be aborted if there are processes that are still using the bundle's files. However the `*-force*` parameter can be used to force the termination of those processes.
+The manager will check all the running process and see which ones are using files from the selected bundle.
+First step is to gracefully close any process. This applies to `init scripts`. If after this there are still running processes that use the bundle's files they will be forcefully stopped with `kill -9` command.
+
+  >> colibrimngr deactivate -force extra-apps
+
 == Updateboot command
   colibrimngr updateboot <kernel|initramfs|earlyboot-webui|earlyboot-product-sh|earlyboot-conf> <file>
+
+Aside from managing bundles, colibrimngr can be used to modify or update boot related files. Boot process related files include kernel, initramfs and the earlyboot. When updating any file using `updateboot` the previous version will be backed-up to a file with the same filename as the original plus `*.backup*` suffix.
+
+* `*kernel*` update will take any file provided and copy it to the `boot` partition and rename the file to `kernel.img`
+* `*initramfs*` update will take any file provided and copy it to the `boot` partition and rename it to `initramfs.img`
+* `*earlyboot-webui*` update will take the provided tar archive and copy it to the `boot` partition under earlyboot the directory
+* `*earlyboot-product-sh*` update will take the provided bash script file and copy it to the `boot` partition under the earlyboot directory
+* `*earlyboot-conf*` update will take the provided configuration file and copy it to the `boot` partition under earlyboot directory 
+
