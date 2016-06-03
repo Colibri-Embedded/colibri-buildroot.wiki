@@ -90,3 +90,4 @@ Aside from managing bundles, colibrimngr can be used to modify or update boot re
 * `*earlyboot-product-sh*` update will take the provided bash script file and copy it to the `boot` partition under the earlyboot directory
 * `*earlyboot-conf*` update will take the provided configuration file and copy it to the `boot` partition under earlyboot directory 
 
+All the above changes will be used on the next full boot so if you want to start using and updated kernel you need to execute `*reboot*` command.
