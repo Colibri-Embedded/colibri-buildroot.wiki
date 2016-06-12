@@ -18,6 +18,7 @@ ____
 `<version>` : bundle version
 
 When `*-active*` parameter is used the output consists only of packages names that have `active` state.
+
 == Install command
   colibrimngr install [-force] [-postpone] <bundle_file> ...
 
