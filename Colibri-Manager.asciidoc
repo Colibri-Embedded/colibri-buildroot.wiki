@@ -2,7 +2,7 @@
 Colibrimngr application is part of Colibri Linux and is used to manage bundles and boot related files.
 
 == List command
-  colibrimngr list
+  colibrimngr list [-active]
 
 To get a list of all bundles and their states use the `list` command. The output consists of one line per bundle where each line is formatted as shown below.
 ____
@@ -17,6 +17,7 @@ ____
 
 `<version>` : bundle version
 
+When `*-active*` parameter is used the output consists only of packages names that have `active` state.
 == Install command
   colibrimngr install [-force] [-postpone] <bundle_file> ...
 
