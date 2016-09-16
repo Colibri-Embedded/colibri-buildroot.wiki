@@ -56,7 +56,7 @@ If the bundle has not been deactivated first, this command will fail and the bun
 A soft reboot with `system-update` is enough to execute the postponed operations.
 
 == Restore command
-  colibrimngr install [-postpone] <bundle_name> ...
+  colibrimngr restore [-postpone] <bundle_name> ...
 
 After the first boot Colibri Linux keeps all the initial bundles on the `boot` partition. These bundles are kept as a backup for system recovery. However any installed bundle that has a backup on the `boot` partition can be restored to its initial version individually.
 The same requirements apply to the `restore` command as for `install` and `remove`. Bundle that has to be restored must be inactive first or the operation can be postponed to the next boot.
