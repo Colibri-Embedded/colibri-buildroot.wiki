@@ -88,7 +88,7 @@ First step is to gracefully close any process. This applies to `init scripts`. I
 A soft reboot with `system-update` is enough to execute the postponed operations.
 
 == Updateboot command
-  colibrimngr updateboot <kernel|initramfs|earlyboot-webui|earlyboot-product-sh|earlyboot-conf> <file>
+  colibrimngr updateboot <kernel|initramfs|earlyboot-webui|earlyboot-product-sh|earlyboot-conf|all> <file>
 
 Aside from managing bundles, colibrimngr can be used to modify or update boot related files. Boot process related files include kernel, initramfs and the earlyboot. When updating any file using `updateboot` the previous version will be backed-up to a file with the same filename as the original plus `*.backup*` suffix.
 
@@ -97,5 +97,6 @@ Aside from managing bundles, colibrimngr can be used to modify or update boot re
 * `*earlyboot-webui*` update will take the provided tar archive and copy it to the `boot` partition under earlyboot the directory
 * `*earlyboot-product-sh*` update will take the provided bash script file and copy it to the `boot` partition under the earlyboot directory
 * `*earlyboot-conf*` update will take the provided configuration file and copy it to the `boot` partition under earlyboot directory 
+* `*all*` update will take a zip file and unpack it to the `boot` partition
 
 All the above changes will be used on the next full boot so if you want to start using and updated kernel you need to execute `*reboot*` command.
