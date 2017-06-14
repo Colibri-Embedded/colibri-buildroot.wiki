@@ -1,0 +1,31 @@
+== Metadata
+
+Next to the bundle binary content used to extend the Colibri Linux OS, every bundle contains also metadata that is used to describe it.
+
+Every bundle has it's metadata stored at __/var/lib/colibri/bundle/<BUNDLE-NAME>__ and consists of following files:
+
+__info__ - Describes the bundle
+
+ name: core
+ version: 1.0.0
+ build-date: 2017-06-14
+
+__licenses__ - Contains a list of licences for every package
+
+ busybox: GPLv2
+ dcron: GPL
+ dosfstools: GPLv3+
+ ...
+
+__packages__ - Contains a list of packages and their versions
+
+ busybox: 1.26.2
+ dcron: 4.5
+ dosfstools: 4.0
+ ...
+
+
+__user_table__ - Contains the extra users/groups needed by the bundle packages. For more details on the user_table format https://github.com/Colibri-Embedded/colibri-buildroot/wiki/Custom-user-table[see]
+
+ dbus -1 dbus -1 * /var/run/dbus - dbus DBus messagebus user
+ 
