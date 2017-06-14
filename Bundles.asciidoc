@@ -1,0 +1,13 @@
+== Introduction
+
+Colibri Linux system manages it's packages in such a way that several packages of the same type are bundled together into a BUNDLE. This is done to minimize the need to mount too many squashfs filesystems. 
+At the same time it's easier to maintain OS updates.
+
+Good practice is to put the application specific binaries into a separate BUNDLE. 
+
+For example:
+
+Basic system packages are contained in the CORE bundle. Network related packages in NETWORK and web servers in WEB bundle. On top of those the application and all the custom binaries that are not available as freely downloadable source code would be delivered in the APPLICATION bundle.
+
+== Format
+Every bundle is a squashfs read-only archive that can be mounted and used live.
