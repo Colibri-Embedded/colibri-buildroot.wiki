@@ -41,4 +41,12 @@ __post_remove.sh__ - Executed after bundle removal. In case removal is postponed
 
 __pre_install.sh__ - Executed before bundle installation. This script is executed regardless if the removal was postponed or not
 
-__post_install.sh__ - Executed after bundle activation. If the removal is postponed this script is executed on the next boot like the post_remove.sh
+__post_install.sh__ - Executed after bundle is installed. If the removal is postponed this script is executed on the next boot like the post_remove.sh
+
+__pre_deactivate.sh__ - Executed just before bundle deactivation is started. This script is not executed on shutdown or reboot, only when **colibrimngr deactivate** is called manually
+
+__post_deactivate.sh__ - Executed after bundle deactivation is finished. This script is not executed on shutdown or reboot, only when **colibrimngr deactivate** is called manually
+
+__pre_activate.sh__ - Executed after bundle activation. This script is not executed on boot, only when **colibrimngr activate** or **colibrimngr install** is called manually
+
+__post_activate.sh__ - Executed after bundle activation. This script is not executed on boot, only when **colibrimngr activate** or **colibrimngr install** is called manually
